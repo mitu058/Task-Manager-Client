@@ -1,0 +1,210 @@
+import React, { useState, useEffect } from "react";
+import Cookies from "js-cookie";
+import axios from "axios";
+import Swal from "sweetalert2";
+
+const AllTasks = () => {
+  const [tasks, setTasks] = useState([]);
+  const [error, setError] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [currentTask, setCurrentTask] = useState(null);
+  
+
+  // Fetch tasks for the logged-in user
+  useEffect(() => {
+    const fetchTasks = async () => {
+      const userEmail = Cookies.get("email");
+      if (!userEmail) {
+        setError("User not logged in");
+        return;
+      }
+      try {
+        const res = await axios.get(`http://localhost:5000/tasks/${userEmail}`);
+        setTasks(res.data);
+      } catch (err) {
+        console.error(err);
+        setError("Failed to load tasks");
+      }
+    };
+    fetchTasks();
+  }, []);
+
+  // Delete task
+  const handleDelete = async (taskId) => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Yes, delete it!",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          const res = await axios.delete(`http://localhost:5000/tasks/${taskId}`);
+          if (res.data.deletedCount > 0) {
+            Swal.fire("Deleted!", "Task has been deleted.", "success");
+            setTasks((prev) => prev.filter((t) => t._id !== taskId));
+          } else {
+            Swal.fire("Error!", "Task not found or already deleted.", "error");
+          }
+        } catch (err) {
+          Swal.fire(
+            "Error!",
+            err.response?.data?.message || "Error during deletion.",
+            "error"
+          );
+        }
+      }
+    });
+  };
+
+  // Open modal for update
+  const handleEditClick = (task) => {
+    setCurrentTask(task);
+    setIsModalOpen(true);
+  };
+
+  // Handle modal input changes
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setCurrentTask({ ...currentTask, [name]: value });
+  };
+
+  // Submit updated task
+  const handleUpdateSubmit = async (e) => {
+    e.preventDefault();
+    const { title, description, status } = currentTask;
+
+    try {
+      const res = await axios.put(`http://localhost:5000/update-task/${currentTask._id}`, {
+        title,
+        description,
+        status,
+      });
+      if (res.data.modifiedCount > 0) {
+        Swal.fire("Updated!", "Task updated successfully.", "success");
+        setIsModalOpen(false);
+        // Update the task in the local state
+        setTasks((prev) =>
+          prev.map((t) => (t._id === currentTask._id ? currentTask : t))
+        );
+      } else {
+        Swal.fire("Info", "No changes made.", "info");
+      }
+    } catch (err) {
+      Swal.fire(
+        "Error!",
+        err.response?.data?.message || "Error during update.",
+        "error"
+      );
+    }
+  };
+
+  return (
+    <div className="mt-8 px-4">
+      <h1 className="text-2xl font-semibold mb-5">All Tasks</h1>
+
+      {error && <p className="text-red-500 mb-4">{error}</p>}
+
+      {tasks.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {tasks.map((task) => (
+            <div
+              key={task._id}
+              className="bg-white p-6 border rounded-lg shadow-md hover:shadow-xl transition duration-300"
+            >
+              <h2 className="text-xl font-semibold text-gray-700">{task.title}</h2>
+              <p className="text-gray-600 mt-2">{task.description}</p>
+              <p className="mt-2 text-sm text-gray-500">
+                Status: <span className="font-semibold capitalize">{task.status}</span>
+              </p>
+
+              <div className="flex space-x-4 mt-4">
+                <button
+                  onClick={() => handleEditClick(task)}
+                  className="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition duration-300"
+                >
+                  Edit
+                </button>
+                <button
+                  onClick={() => handleDelete(task._id)}
+                  className="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition duration-300"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="text-center text-gray-500 mt-6">No tasks available.</p>
+      )}
+
+      {/* Update Modal */}
+      {isModalOpen && currentTask && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
+            <h2 className="text-xl font-semibold mb-4">Update Task</h2>
+            <form onSubmit={handleUpdateSubmit}>
+              <div className="mb-4">
+                <label className="block text-sm font-medium mb-1">Title</label>
+                <input
+                  type="text"
+                  name="title"
+                  value={currentTask.title}
+                  onChange={handleChange}
+                  className="w-full px-3 py-2 border rounded-md"
+                  required
+                />
+              </div>
+              <div className="mb-4">
+                <label className="block text-sm font-medium mb-1">Description</label>
+                <textarea
+                  name="description"
+                  value={currentTask.description}
+                  onChange={handleChange}
+                  className="w-full px-3 py-2 border rounded-md"
+                  rows="4"
+                  required
+                />
+              </div>
+              <div className="mb-4">
+                <label className="block text-sm font-medium mb-1">Status</label>
+                <select
+                  name="status"
+                  value={currentTask.status}
+                  onChange={handleChange}
+                  className="w-full px-3 py-2 border rounded-md"
+                  required
+                >
+                  <option value="pending">Pending</option>
+                  <option value="complete">Complete</option>
+                  <option value="incomplete">Incomplete</option>
+                </select>
+              </div>
+              <div className="flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  className="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
+                >
+                  Update
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default AllTasks;
