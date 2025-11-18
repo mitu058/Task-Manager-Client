@@ -14,8 +14,6 @@ The Task Manager project is designed to help users organize and manage their dai
 
 - Add, Update, and Delete Tasks
 - Task Status Filtering 
-- Booking System
-- Responsive and User-Friendly Design
 - Interactive Data Visualization
 <hr>
 
