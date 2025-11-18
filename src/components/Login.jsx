@@ -22,7 +22,7 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.get("http://localhost:5000/users");
+      const response = await axios.get("https://server-82.vercel.app/users");
       const users = response.data;
 
       const user = users.find(

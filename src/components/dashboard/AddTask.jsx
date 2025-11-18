@@ -30,7 +30,7 @@ const AddTask = () => {
       });
 
       //  POST request
-      const res = await axios.post("http://localhost:5000/tasks", taskData);
+      const res = await axios.post("https://server-82.vercel.app/tasks", taskData);
 
       // Success alert
       Swal.fire({

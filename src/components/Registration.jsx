@@ -43,7 +43,7 @@ const Registration = () => {
   }
 
   try {
-    const res = await axios.post("http://localhost:5000/user", {
+    const res = await axios.post("https://server-82.vercel.app/user", {
       name,
       email,
       password,

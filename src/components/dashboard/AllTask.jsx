@@ -21,7 +21,7 @@ const AllTasks = () => {
         return;
       }
       try {
-        const res = await axios.get(`http://localhost:5000/tasks/${userEmail}`);
+        const res = await axios.get(`https://server-82.vercel.app/tasks/${userEmail}`);
         setTasks(res.data);
       } catch (err) {
         console.error(err);
@@ -51,7 +51,7 @@ const AllTasks = () => {
     }).then(async (result) => {
       if (result.isConfirmed) {
         try {
-          const res = await axios.delete(`http://localhost:5000/tasks/${taskId}`);
+          const res = await axios.delete(`https://server-82.vercel.app/tasks/${taskId}`);
           if (res.data.deletedCount > 0) {
             Swal.fire("Deleted!", "Task has been deleted.", "success");
             setTasks((prev) => prev.filter((t) => t._id !== taskId));
@@ -85,7 +85,7 @@ const AllTasks = () => {
     const { title, description, status } = currentTask;
     try {
       const res = await axios.put(
-        `http://localhost:5000/update-task/${currentTask._id}`,
+        `https://server-82.vercel.app/update-task/${currentTask._id}`,
         { title, description, status }
       );
       if (res.data.modifiedCount > 0) {
@@ -145,13 +145,13 @@ const AllTasks = () => {
           {filteredTasks.map((task) => (
             <div
               key={task._id}
-              className="bg-white p-6 border rounded-lg shadow-md hover:shadow-xl transition duration-300"
+              className="bg-slate-500 p-6 border rounded-lg shadow-md hover:shadow-xl transition duration-300"
             >
-              <h2 className="text-base font-semibold text-gray-700">
+              <h2 className="text-base font-semibold text-white">
                 Task Name: {task.title}
               </h2>
-              <p className="text-gray-600 mt-2">{task.description}</p>
-              <p className="mt-2 text-base text-gray-500">
+              <p className="text-white mt-2">Task Details: {task.description}</p>
+              <p className="mt-2 text-base text-white">
                 Status:{" "}
                 <span className="font-semibold capitalize">{task.status}</span>
               </p>
