@@ -29,7 +29,7 @@ const AddTask = () => {
         didOpen: () => Swal.showLoading(),
       });
 
-      // Axios POST request
+      //  POST request
       const res = await axios.post("http://localhost:5000/tasks", taskData);
 
       // Success alert
@@ -88,9 +88,8 @@ const AddTask = () => {
               name="status"
               className="w-full px-4 py-2 placeholder-white bg-transparent border border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
-              <option className="text-white" value="pending">Pending</option>
-              <option value="complete">Complete</option>
-              <option value="incomplete">Incomplete</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
             </select>
           </div>
 

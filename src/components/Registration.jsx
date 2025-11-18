@@ -20,6 +20,7 @@ const Registration = () => {
   // Password length check
   if (password.length < 6) {
     Swal.fire({
+       icon: "error",
       title: "Error!",
       text: "Password should be at least 6 characters long",
       showConfirmButton: true,
@@ -33,6 +34,7 @@ const Registration = () => {
 
   if (!passwordRegex.test(password)) {
     Swal.fire({
+      icon: "error",
       title: "Error!",
       text: "Password must include uppercase, lowercase, number & special character",
       showConfirmButton: true,
@@ -49,7 +51,7 @@ const Registration = () => {
 
     console.log("User registered:", res.data);
 
-    // Show success alert AFTER the browser password save popup
+    // Show success alert AFTER the browser saved password
    setTimeout(() => {
   Swal.fire({
     icon: "success",
@@ -128,7 +130,7 @@ const Registration = () => {
 
           <button
             type="submit"
-            className="w-full p-3 mt-4 text-white bg-indigo-600 rounded-md hover:bg-indigo-700"
+            className="w-full p-3 mt-4 text-white bg-purple-600 rounded hover:bg-purple-700"
           >
             Register
           </button>

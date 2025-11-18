@@ -26,14 +26,16 @@ const Dashboard = () => {
         {/* Sidebar */}
         <div className="w-72 bg-slate-500 shadow-md rounded-md p-4">
           <div className="mb-6 text-end">
-            <h2 className="text-lg text-left font-bold text-white">Manage Your Tasks</h2>
+            <h2 className="text-lg text-left font-bold text-white">
+              Manage Your Tasks
+            </h2>
           </div>
 
           <ul className="menu space-y-2">
             <li>
               <Link
                 to="add-task"
-                className="flex items-center gap-2 px-2 py-2 rounded-md hover:bg-gray-100 transition"
+                className="flex items-center gap-2 px-2 py-2 rounded-md hover:bg-purple-500 transition"
               >
                 <IoAdd className="text-xl text-white" />
                 <span className="text-base text-white">Add Task</span>
@@ -43,7 +45,7 @@ const Dashboard = () => {
             <li>
               <Link
                 to="all-tasks"
-                className="flex items-center gap-2 px-2 py-2 rounded-md hover:bg-gray-100 transition"
+                className="flex items-center gap-2 px-2 py-2 rounded-md hover:bg-purple-500 transition"
               >
                 <CiCircleList className="text-xl text-white" />
                 <span className="text-base text-white">All Tasks</span>
@@ -55,17 +57,17 @@ const Dashboard = () => {
             <li>
               <Link
                 to="/"
-                className="flex items-center gap-2 px-2 py-2 rounded-md hover:bg-gray-100 transition"
+                className="flex items-center gap-2 px-2 py-2 rounded-md hover:bg-purple-500 transition"
               >
                 <CiHome className="text-xl text-white" />
-                <span className="text-base text-white">Home</span>
+                <span className="text-base  text-white">Home</span>
               </Link>
             </li>
 
             <li>
               <button
                 onClick={handleLogOut}
-                className="flex items-center gap-2 px-2 py-2 rounded-md hover:bg-gray-100 transition w-full text-left"
+                className="flex items-center gap-2 px-2 py-2 rounded-md hover:bg-purple-500 transition w-full text-left"
               >
                 <MdLogout className="text-xl text-white" />
                 <span className="text-base text-white">Log Out</span>

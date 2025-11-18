@@ -1,21 +1,26 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import Cookies from "js-cookie";
 import Swal from "sweetalert2";
 import { FaEyeSlash, FaEye } from "react-icons/fa6";
-import bgImage from "../assets/business-workflow.jpg"; // Background image
-
+import bgImage from "../assets/business-workflow.jpg"; 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false); 
+  const navigate = useNavigate();
+
+  // Check if user is already logged in
+  useEffect(() => {
+    const emailCookie = Cookies.get("email");
+    if (emailCookie) setIsLoggedIn(true);
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     try {
       const response = await axios.get("http://localhost:5000/users");
       const users = response.data;
@@ -25,13 +30,14 @@ const Login = () => {
       );
 
       if (user) {
+        // Save cookies
         Cookies.set("user", JSON.stringify(user), { expires: 7 });
         Cookies.set("email", email, { expires: 7 });
 
         Swal.fire({
           icon: "success",
           title: "Login Successful",
-          text: "You are being redirected...",
+          text: "Redirecting...",
           showConfirmButton: false,
           timer: 1200,
         });
@@ -43,43 +49,48 @@ const Login = () => {
         setError("Invalid email or password");
       }
     } catch (err) {
-      console.error("Error fetching user data:", err);
+      console.error(err);
       setError("Something went wrong. Please try again.");
     }
   };
 
   return (
     <div className="relative min-h-screen w-full">
-      {/* Background Image */}
       <img
         src={bgImage}
-        alt="Task Manager Background"
+        alt="Background"
         className="absolute inset-0 w-full h-full object-cover"
       />
 
-      {/* Overlay to dim the background */}
       <div className="absolute inset-0 bg-black bg-opacity-65"></div>
-
-      {/* Content: left text + right form */}
       <div className="relative z-10 flex flex-col lg:flex-row items-center justify-center min-h-screen px-6 lg:px-16">
-        {/* Left Side: Text */}
         <div className="lg:w-2/4 text-white mb-10 mr-10 lg:mb-0">
-          <h1 className="text-4xl lg:text-5xl font-bold mb-4">Boost Your Productivity </h1>
+          <h1 className="text-4xl lg:text-5xl font-bold mb-4">
+            Boost Your Productivity
+          </h1>
           <p className="text-lg lg:text-xl">
             Organize your tasks, stay on top of your schedule, and increase
             productivity. Login to manage your tasks efficiently and never miss
             a deadline again.
           </p>
+
+          {isLoggedIn && (
+            <button
+              onClick={() => navigate("/dashboard")}
+              className="mt-6 px-6 py-3 text-white bg-purple-600 rounded hover:bg-purple-700"
+            >
+              Dashboard
+            </button>
+          )}
         </div>
 
-        {/* Right Side: Login Form */}
-        <div className="lg:w-1/2 w-full max-w-sm bg-white rounded-lg p-8 ">
+        {/*  Login Form */}
+        <div className="lg:w-1/2 w-full max-w-sm bg-white rounded-lg p-8">
           <h2 className="text-3xl font-extrabold text-center text-gray-800 mb-6">
             Login
           </h2>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Email */}
             <div>
               <label className="block text-sm font-semibold text-gray-700">
                 Email
@@ -94,7 +105,6 @@ const Login = () => {
               />
             </div>
 
-            {/* Password */}
             <div className="relative">
               <label className="block text-sm font-semibold text-gray-700">
                 Password
@@ -115,13 +125,11 @@ const Login = () => {
               </div>
             </div>
 
-            {/* Error */}
             {error && <p className="text-sm text-red-500">{error}</p>}
 
-            {/* Button */}
             <button
               type="submit"
-              className="w-full p-3 mt-4 text-white bg-indigo-600 rounded-md hover:bg-indigo-700"
+              className="w-full p-3 mt-4 text-white bg-purple-600 rounded hover:bg-purple-700"
             >
               Login
             </button>

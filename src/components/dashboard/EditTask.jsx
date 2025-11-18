@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const EditTask = () => {
-  const { taskId } = useParams(); // Get taskId from URL params
+  const { taskId } = useParams(); 
   const navigate = useNavigate();
 
   const [task, setTask] = useState({
@@ -14,13 +14,13 @@ const EditTask = () => {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    // Fetch task details from the backend using the taskId
+    // Fetch task details 
     const fetchTask = async () => {
       try {
         const response = await axios.get(
           `https://server-roan-delta.vercel.app/tasks/${taskId}`
         );
-        setTask(response.data); // Set task data in the state
+        setTask(response.data); 
       } catch (error) {
         console.error("Error fetching task:", error);
         setError("Failed to load task");
@@ -34,13 +34,12 @@ const EditTask = () => {
     e.preventDefault();
 
     try {
-      // Send updated task data to the backend
+      //  updated task data
       const response = await axios.put(
         `https://server-roan-delta.vercel.app/tasks/${taskId}`,
         task
       );
       if (response.status === 200) {
-        // Redirect to the task list page after successful edit
         navigate("/all-tasks");
       }
     } catch (error) {
@@ -62,7 +61,6 @@ const EditTask = () => {
 
         <main className="mt-6 px-6">
           {error && <p className="text-red-500">{error}</p>}{" "}
-          {/* Display error message if there's an issue */}
           <form onSubmit={handleSubmit}>
             <div className="mb-4">
               <label

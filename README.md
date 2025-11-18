@@ -1,16 +1,28 @@
-# React + Vite
+### Project Name : Task Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The Task Manager project is designed to help users organize and manage their daily tasks efficiently. Users can create, update, and delete tasks, as well as track their status (pending or completed). Secure authentication ensures that each user’s tasks are private
+<hr>
 
-Currently, two official plugins are available:
+### Live Link : [https://task-manager-81.netlify.app/](https://task-manager-81.netlify.app//)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### server side repositorie :
+[https://github.com/mitu058/Task-Manager-Server](https://github.com/mitu058/Task-Manager-Server)
 
-## React Compiler
+<hr>
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Key Features :
 
-## Expanding the ESLint configuration
+- Add, Update, and Delete Tasks
+- Task Status Filtering 
+- Booking System
+- Responsive and User-Friendly Design
+- Interactive Data Visualization
+<hr>
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### npm package used :
+
+- axios
+- sweetalert2
+- js-cookie
+- lottie-react
+- react-router-dom

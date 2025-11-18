@@ -2,15 +2,17 @@ import React, { useState, useEffect } from "react";
 import Cookies from "js-cookie";
 import axios from "axios";
 import Swal from "sweetalert2";
+import Lottie from "lottie-react";
+import LottieData from "../../assets/lottie/nodataGirl.json";
 
 const AllTasks = () => {
   const [tasks, setTasks] = useState([]);
   const [error, setError] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentTask, setCurrentTask] = useState(null);
-  
+  const [filter, setFilter] = useState("all"); // all | pending | completed
 
-  // Fetch tasks for the logged-in user
+  // Fetch tasks
   useEffect(() => {
     const fetchTasks = async () => {
       const userEmail = Cookies.get("email");
@@ -29,7 +31,14 @@ const AllTasks = () => {
     fetchTasks();
   }, []);
 
-  // Delete task
+  const filteredTasks = tasks.filter((task) => {
+    if (filter === "all") return true;
+    if (filter === "pending") return task.status.toLowerCase() === "pending";
+    if (filter === "completed") return task.status.toLowerCase() === "completed";
+    return false;
+  });
+
+  // Delete Task
   const handleDelete = async (taskId) => {
     Swal.fire({
       title: "Are you sure?",
@@ -60,33 +69,28 @@ const AllTasks = () => {
     });
   };
 
-  // Open modal for update
+  // Edit modal
   const handleEditClick = (task) => {
     setCurrentTask(task);
     setIsModalOpen(true);
   };
 
-  // Handle modal input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
     setCurrentTask({ ...currentTask, [name]: value });
   };
 
-  // Submit updated task
   const handleUpdateSubmit = async (e) => {
     e.preventDefault();
     const { title, description, status } = currentTask;
-
     try {
-      const res = await axios.put(`http://localhost:5000/update-task/${currentTask._id}`, {
-        title,
-        description,
-        status,
-      });
+      const res = await axios.put(
+        `http://localhost:5000/update-task/${currentTask._id}`,
+        { title, description, status }
+      );
       if (res.data.modifiedCount > 0) {
         Swal.fire("Updated!", "Task updated successfully.", "success");
         setIsModalOpen(false);
-        // Update the task in the local state
         setTasks((prev) =>
           prev.map((t) => (t._id === currentTask._id ? currentTask : t))
         );
@@ -104,33 +108,63 @@ const AllTasks = () => {
 
   return (
     <div className="mt-8 px-4">
-      <h1 className="text-2xl font-semibold mb-5">All Tasks</h1>
+      {tasks.length > 0 && (
+        <>
+          <h1 className="text-2xl font-semibold mb-5 text-white">All Tasks</h1>
+          <div className="flex gap-3 mb-5">
+            <button
+              onClick={() => setFilter("all")}
+              className={`px-4 py-2 rounded border ${
+                filter === "all" ? "bg-purple-600 text-white" : "bg-gray-100"
+              }`}
+            >
+              All
+            </button>
+            <button
+              onClick={() => setFilter("pending")}
+              className={`px-4 py-2 rounded border ${
+                filter === "pending" ? "bg-purple-600 text-white" : "bg-gray-100"
+              }`}
+            >
+              Pending
+            </button>
+            <button
+              onClick={() => setFilter("completed")}
+              className={`px-4 py-2 rounded border ${
+                filter === "completed" ? "bg-purple-600 text-white" : "bg-gray-100"
+              }`}
+            >
+              Completed
+            </button>
+          </div>
+        </>
+      )}
 
-      {error && <p className="text-red-500 mb-4">{error}</p>}
-
-      {tasks.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {tasks.map((task) => (
+      {filteredTasks.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
+          {filteredTasks.map((task) => (
             <div
               key={task._id}
               className="bg-white p-6 border rounded-lg shadow-md hover:shadow-xl transition duration-300"
             >
-              <h2 className="text-xl font-semibold text-gray-700">{task.title}</h2>
+              <h2 className="text-base font-semibold text-gray-700">
+                Task Name: {task.title}
+              </h2>
               <p className="text-gray-600 mt-2">{task.description}</p>
-              <p className="mt-2 text-sm text-gray-500">
-                Status: <span className="font-semibold capitalize">{task.status}</span>
+              <p className="mt-2 text-base text-gray-500">
+                Status:{" "}
+                <span className="font-semibold capitalize">{task.status}</span>
               </p>
-
               <div className="flex space-x-4 mt-4">
                 <button
                   onClick={() => handleEditClick(task)}
-                  className="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition duration-300"
+                  className="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700"
                 >
                   Edit
                 </button>
                 <button
                   onClick={() => handleDelete(task._id)}
-                  className="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition duration-300"
+                  className="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600"
                 >
                   Delete
                 </button>
@@ -139,7 +173,9 @@ const AllTasks = () => {
           ))}
         </div>
       ) : (
-        <p className="text-center text-gray-500 mt-6">No tasks available.</p>
+        <div className="w-80 mx-auto text-center">
+          <Lottie animationData={LottieData} />
+        </div>
       )}
 
       {/* Update Modal */}
@@ -179,22 +215,21 @@ const AllTasks = () => {
                   className="w-full px-3 py-2 border rounded-md"
                   required
                 >
-                  <option value="pending">Pending</option>
-                  <option value="complete">Complete</option>
-                  <option value="incomplete">Incomplete</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Completed">Completed</option>
                 </select>
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400"
+                  className="px-4 py-2 bg-gray-300 text-gray-700 rounded-md"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
+                  className="px-4 py-2 bg-blue-500 text-white rounded-md"
                 >
                   Update
                 </button>
