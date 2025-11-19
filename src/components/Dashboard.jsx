@@ -15,16 +15,16 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="bg-[#050b25] min-h-screen p-6">
+    <div className="bg-[#050b25] min-h-screen lg:p-10 p-4 ">
       {/* Title */}
       <h1 className="text-center text-white text-3xl font-bold">
         Welcome to Dashboard
       </h1>
 
       {/* Sidebar + Main Content */}
-      <div className="w-11/12 mx-auto mt-16 h-72 lg:flex gap-6">
+      <div className="w-11/12 sm:w-full mx-auto mt-12 h-72 lg:flex gap-6">
         {/* Sidebar */}
-        <div className="w-72 bg-slate-500 shadow-md rounded-md p-4">
+        <div className="w-72  bg-slate-500 shadow-md rounded-md p-6">
           <div className="mb-6 text-end">
             <h2 className="text-lg text-left font-bold text-white">
               Manage Your Tasks

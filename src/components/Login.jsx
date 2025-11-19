@@ -55,15 +55,15 @@ const Login = () => {
   };
 
   return (
-    <div className="relative min-h-screen w-full">
+    <div className="relative min-h-screen w-full ">
       <img
         src={bgImage}
         alt="Background"
         className="absolute inset-0 w-full h-full object-cover"
       />
 
-      <div className="absolute inset-0 bg-black bg-opacity-65"></div>
-      <div className="relative z-10 flex flex-col lg:flex-row items-center justify-center min-h-screen px-6 lg:px-16">
+      <div className="absolute  inset-0 bg-black bg-opacity-65"></div>
+      <div className="relative py-10 z-10 flex flex-col lg:flex-row items-center justify-center min-h-screen px-6 lg:px-16">
         <div className="lg:w-2/4 text-white mb-10 mr-10 lg:mb-0">
           <h1 className="text-4xl lg:text-5xl font-bold mb-4">
             Boost Your Productivity

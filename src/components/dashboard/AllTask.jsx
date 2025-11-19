@@ -11,6 +11,7 @@ const AllTasks = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentTask, setCurrentTask] = useState(null);
   const [filter, setFilter] = useState("all"); // all | pending | completed
+  const [loading, setLoading] = useState(true); // Loading state
 
   // Fetch tasks
   useEffect(() => {
@@ -18,14 +19,18 @@ const AllTasks = () => {
       const userEmail = Cookies.get("email");
       if (!userEmail) {
         setError("User not logged in");
+        setLoading(false);
         return;
       }
+
       try {
         const res = await axios.get(`https://server-82.vercel.app/tasks/${userEmail}`);
         setTasks(res.data);
       } catch (err) {
         console.error(err);
         setError("Failed to load tasks");
+      } finally {
+        setLoading(false);
       }
     };
     fetchTasks();
@@ -80,6 +85,7 @@ const AllTasks = () => {
     setCurrentTask({ ...currentTask, [name]: value });
   };
 
+  // Update Task
   const handleUpdateSubmit = async (e) => {
     e.preventDefault();
     const { title, description, status } = currentTask;
@@ -107,8 +113,14 @@ const AllTasks = () => {
   };
 
   return (
-    <div className="mt-8 px-4">
-      {tasks.length > 0 && (
+    <div className="mt-8 pl-0 pr-5">
+      {/* Loading */}
+      {loading && (
+        <div className="text-center mt-10 text-white text-xl">Loading...</div>
+      )}
+
+      {/* Filter Buttons */}
+      {!loading && tasks.length > 0 && (
         <>
           <h1 className="text-2xl font-semibold mb-5 text-white">All Tasks</h1>
           <div className="flex gap-3 mb-5">
@@ -140,7 +152,8 @@ const AllTasks = () => {
         </>
       )}
 
-      {filteredTasks.length > 0 ? (
+      {/* Tasks Grid */}
+      {!loading && filteredTasks.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
           {filteredTasks.map((task) => (
             <div
@@ -152,8 +165,7 @@ const AllTasks = () => {
               </h2>
               <p className="text-white mt-2">Task Details: {task.description}</p>
               <p className="mt-2 text-base text-white">
-                Status:{" "}
-                <span className="font-semibold capitalize">{task.status}</span>
+                Status: <span className="font-semibold capitalize">{task.status}</span>
               </p>
               <div className="flex space-x-4 mt-4">
                 <button
@@ -172,7 +184,10 @@ const AllTasks = () => {
             </div>
           ))}
         </div>
-      ) : (
+      ) : null}
+
+      {/* No Tasks */}
+      {!loading && filteredTasks.length === 0 && (
         <div className="w-80 mx-auto text-center">
           <Lottie animationData={LottieData} />
         </div>

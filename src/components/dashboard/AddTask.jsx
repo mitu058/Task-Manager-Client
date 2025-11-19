@@ -54,8 +54,8 @@ const AddTask = () => {
   };
 
   return (
-    <div className=" pt-0 p-6">
-      <div className="max-w-2xl bg-slate-500 rounded-lg shadow-lg p-6">
+    <div className=" pt-2">
+      <div className="lg:max-w-2xl bg-slate-500 rounded-lg shadow-lg lg:p-6 p-4">
         <h2 className="text-3xl text-white font-semibold text-center mb-6">
           Add New Task
         </h2>
